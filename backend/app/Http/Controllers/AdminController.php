@@ -44,7 +44,7 @@ class AdminController extends Controller
             'age' => 'nullable|integer',
             'batting_style' => 'nullable',
             'bowling_style' => 'nullable',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $imagePath = null;
@@ -101,7 +101,7 @@ class AdminController extends Controller
             'age' => 'nullable|integer',
             'batting_style' => 'nullable',
             'bowling_style' => 'nullable',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $user->update(['name' => $request->name]);
@@ -130,7 +130,7 @@ class AdminController extends Controller
             'team_two' => 'required',
             'match_date' => 'required|date',
             'location' => 'required',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $imageUrl = null;
@@ -156,7 +156,7 @@ class AdminController extends Controller
             'location' => 'required',
             'status' => 'required',
             'result' => 'nullable',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $matchData = $request->only(['team_one', 'team_two', 'match_date', 'location', 'status', 'result']);
@@ -203,7 +203,7 @@ class AdminController extends Controller
         $request->validate([
             'title' => 'required',
             'description' => 'required',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $newsData = $request->only(['title', 'description']);
@@ -221,7 +221,7 @@ class AdminController extends Controller
         $request->validate([
             'title' => 'required',
             'description' => 'required',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:10240',
         ]);
 
         $newsData = $request->only(['title', 'description']);

@@ -13,7 +13,7 @@ return new class extends Migration {
     public function up()
     {
         Schema::table('news', function (Blueprint $table) {
-            $table->string('image')->nullable()->after('description');
+            // $table->string('image')->nullable()->after('description');
         });
     }
 
@@ -25,7 +25,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('news', function (Blueprint $table) {
-            $table->dropColumn('image');
+            // $table->dropColumn('image');
         });
     }
 };

@@ -16,7 +16,7 @@ const Navbar = () => {
             <div className="container">
                 <Link className="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" to="/">
                     <i className="bi bi-trophy-fill"></i>
-                    <span>Cricket<span className="text-dark">Club</span></span>
+                    <span>Alex <span className="text-dark">Club</span></span>
                 </Link>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                     <span className="navbar-toggler-icon"></span>

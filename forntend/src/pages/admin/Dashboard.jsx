@@ -247,7 +247,7 @@ const AdminDashboard = () => {
                                                 e.preventDefault();
                                                 const fd = new FormData(e.target);
                                                 try { await api.post('/admin/create-player', fd); toast.success('Player Created!'); e.target.reset(); fetchPlayers(); fetchStats(); }
-                                                catch (err) { toast.error(err.response?.data?.message || 'Creation failed'); }
+                                                catch (err) { toast.error(err.response?.data?.message || err.message || 'Creation failed'); }
                                             }} className="row g-3">
                                                 <div className="col-md-3"><input name="name" placeholder="Full Name" required className="form-control shadow-none" /></div>
                                                 <div className="col-md-3"><input name="email" type="email" placeholder="Email Address" required className="form-control shadow-none" /></div>
@@ -304,7 +304,7 @@ const AdminDashboard = () => {
                                                 e.preventDefault();
                                                 const fd = new FormData(e.target);
                                                 try { await api.post('/admin/create-match', fd); toast.success('Scheduled!'); e.target.reset(); fetchMatches(); }
-                                                catch (err) { toast.error(err.response?.data?.message || 'Failed'); }
+                                                catch (err) { toast.error(err.response?.data?.message || err.message || 'Failed'); }
                                             }} className="row g-3">
                                                 <div className="col-md-3"><input name="team_one" placeholder="Team One" required className="form-control" /></div>
                                                 <div className="col-md-3"><input name="team_two" placeholder="Team Two" required className="form-control" /></div>
@@ -350,7 +350,7 @@ const AdminDashboard = () => {
                                                 e.preventDefault();
                                                 const fd = new FormData(e.target);
                                                 try { await api.post('/admin/create-news', fd); toast.success('Published!'); e.target.reset(); fetchNews(); fetchStats(); }
-                                                catch (err) { toast.error('Failed to publish'); }
+                                                catch (err) { toast.error(err.response?.data?.message || err.message || 'Failed to publish'); }
                                             }} className="row g-3">
                                                 <div className="col-12"><input name="title" placeholder="News Headline" required className="form-control h-lg" /></div>
                                                 <div className="col-12"><textarea name="description" placeholder="Share details about the update..." required className="form-control" rows="3"></textarea></div>
